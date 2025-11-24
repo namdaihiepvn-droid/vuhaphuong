@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tmai needs the remedy</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffc0cb;
+      font-family: "Noto Sans", sans-serif;
+    }
+
+    button {
+      font-size: 28px;
+      padding: 20px 40px;
+      border: none;
+      border-radius: 12px;
+      background: #ff9bb3;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .popup {
+      position: fixed;
+      width: 320px;
+      height: 160px;
+      background: #ffc0cb;
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 3px solid #ff9bb3;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      font-size: 20px;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <button onclick="startPopup()">Muốn nói là...</button>
+
+  <!-- Commit message hướng dẫn -->
+  <!-- Khi upload file này lên GitHub, nhập vào ô Commit message bên dưới nút Commit changes: "Add Tmai popup web" -->
+
+  <script>
+    function createPopup() {
+      const popup = document.createElement("div");
+      popup.className = "popup";
+      popup.innerText = "Nhớ nhớ nhớ cậu <3 !!!";
+
+      const x = Math.random() * (window.innerWidth - 320);
+      const y = Math.random() * (window.innerHeight - 160);
+
+      popup.style.left = x + "px";
+      popup.style.top = y + "px";
+
+      document.body.appendChild(popup);
+    }
+
+    function startPopup(count = 50, delay = 200) {
+      if (count > 0) {
+        createPopup();
+        setTimeout(() => startPopup(count - 1, delay), delay);
+      }
+    }
+  </script>
+</body>
+</html>
